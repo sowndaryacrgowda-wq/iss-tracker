@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "7ac06122-c83d-4952-bb6b-effdd17ec9b1",
+    "name": "ISS Tracker API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60435891",
+    "_collection_link": "https://go.postman.co/collection/60435891-7ac06122-c83d-4952-bb6b-effdd17ec9b1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get ISS Position",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Latitude is valid\", function () {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.latitude).to.be.a(\"number\");",
+              "  pm.expect(d.latitude).to.be.within(-90, 90);",
+              "});",
+              "",
+              "pm.test(\"Longitude is valid\", function () {",
+              "  const d = pm.response.json();",
+              "  pm.expect(d.longitude).to.be.a(\"number\");",
+              "  pm.expect(d.longitude).to.be.within(-180, 180);",
+              "});",
+              "",
+              "pm.test(\"Satellite name is iss\", function () {",
+              "  pm.expect(pm.response.json().name).to.eql(\"iss\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.wheretheiss.at/v1/satellites/25544",
+          "protocol": "https",
+          "host": [
+            "api",
+            "wheretheiss",
+            "at"
+          ],
+          "path": [
+            "v1",
+            "satellites",
+            "25544"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
