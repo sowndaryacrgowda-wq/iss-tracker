@@ -2,7 +2,7 @@
 
 A web app that shows where the International Space Station is right now. It updates every 5 seconds, draws the ISS's recent path on a world map, and shows its speed, height, and the country it is flying over.
 
-**Live demo:** YOUR-GITHUB-PAGES-LINK-HERE
+**Live demo:**  https://sowndaryacrgowda-wq.github.io/iss-tracker/
 
 ![ISS Tracker screenshot](screenshots/app.png)
 
